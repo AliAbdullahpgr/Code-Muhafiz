@@ -1,5 +1,7 @@
 # Code Muhafiz
 
+**Live:** https://code-muhafiz.vercel.app
+
 > *Muhafiz* (محافظ) — "guardian". Catch poisoned packages before they ship.
 
 Code Muhafiz is an open-source "dependency trap" guard. Point it at a public GitHub
