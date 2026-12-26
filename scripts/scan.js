@@ -9,6 +9,10 @@ if (!target) {
   console.error('usage: npm run scan -- <path> [--offline] [--no-ai] [--json]');
   process.exit(1);
 }
+if (/^https?:\/\//i.test(target) || /^github\.com\//i.test(target)) {
+  console.error('The CLI scans a local folder. Use the web app to scan a GitHub repository.');
+  process.exit(1);
+}
 
 const files = await readLocalDir(path.resolve(target));
 const started = Date.now();

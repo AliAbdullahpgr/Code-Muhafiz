@@ -1,12 +1,29 @@
-/node_modules/
-.env
-.next/
-next-env.d.ts
+# Dependencies
+node_modules/
 !test/fixtures/**/node_modules/
-.playwright-mcp/
-AGENTS.md
+!test/fixtures/**/node_modules/**
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Environment (keep the example file)
+.env
+.env.*
+!.env.example
+
+# Local runtime data
 /data/reports/
-/.keys/
 /data/ledger.json
+/.keys/
+
+# Tooling / deploy
+.playwright-mcp/
 .vercel
-.env*
+AGENTS.md
+
+# OS / logs
+.DS_Store
+*.log
+coverage/

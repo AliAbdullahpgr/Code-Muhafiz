@@ -1,4 +1,4 @@
-# AGENT.md — Code-Muhafiz (DepSentry)
+# AGENT.md — Code Muhafiz
 
 Instructions for AI coding agents (Copilot, Claude, Gemini, etc.) and humans working on this repo.
 Read this first, then `plan/` for details.
@@ -38,17 +38,18 @@ It:
 
 ```
 app/                      Next.js App Router: page.js (UI), layout.js
-app/api/**/route.js       backend route handlers (scan, summary, explain)
+app/api/**/route.js       backend route handlers (scan, summary, explain, reports, agent, proofs)
 src/config.js             env config
 src/scanner.js            pipeline orchestrator (ingest → parse → detect → score → AI → hash)
 src/ingest/               github.js (connector), local.js (dir walk), files.js (filters)
 src/parsers/              manifest parsers → normalized Dependency[]
 src/detectors/            osv.js, threatintel.js, typosquat.js, patterns.js, scoring.js
-src/intel/snowflake.js    Snowflake SQL API client (PAT auth)
 src/ai/gemma.js           Gemma 4 → Claude → template summaries + per-finding explanations
-src/store.js              report persistence (data/reports) + simulated ledger
-scripts/                  scan.js (CLI)
-snowflake/                SQL: schema, OSV load pipeline, anomaly views (CoCo-assisted)
+src/store.js              report persistence (data/reports or Redis)
+src/kv.js                 Upstash Redis REST client
+src/solana/               simulated agent identity + signed proof ledger
+scripts/                  scan.js (CLI, local folders), try-gemma.js (manual AI check)
+data/                     compromised-package snapshot
 test/                     node:test suites + fixtures (mock vulnerable/malicious repos)
 plan/                     product + technical docs
 ```
@@ -60,8 +61,7 @@ npm install
 cp .env.example .env    # fill GEMINI_API_KEY (and ANTHROPIC_API_KEY for the fallback)
 npm run dev             # http://localhost:3000
 npm test                # offline test-suite
-npm run scan -- https://github.com/owner/repo     # CLI scan
-npm run scan -- ./test/fixtures/trap-app --offline
+npm run scan -- ./test/fixtures/trap-app --offline   # CLI scan of a local folder
 ```
 
 ## Core data shapes (keep stable)

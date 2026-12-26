@@ -1,8 +1,11 @@
 {
-  "name": "depsentry",
+  "name": "code-muhafiz",
   "version": "0.1.0",
-  "description": "Gemma 4-powered dependency trap guard: scans your dependencies for supply-chain risks and explains them in plain language.",
+  "description": "Dependency trap guard: scans npm and PyPI manifests for supply-chain risks and explains each finding in plain language.",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

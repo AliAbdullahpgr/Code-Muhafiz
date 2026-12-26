@@ -99,7 +99,7 @@ export default function AgentPanel({ toast }) {
                 {agent.publicKey ? (
                   <a className="mono break" href={explorerAddress(agent.publicKey)} target="_blank" rel="noopener noreferrer">{agent.publicKey}</a>
                 ) : (
-                  <span className="muted">No keypair found. Run npm run keygen</span>
+                  <span className="muted">No keypair found. Restart the app to generate one.</span>
                 )}
                 {agent.publicKey && <CopyButton value={agent.publicKey} label="public key" onCopied={toast} />}
               </span>
@@ -139,7 +139,7 @@ export default function AgentPanel({ toast }) {
           ) : history.length === 0 ? (
             <div className="empty">
               <p className="t-label-m">No records yet</p>
-              <p className="t-body-s muted">Run a scan to write the first audit proof.</p>
+              <p className="t-body-s muted">Register the agent to write the first ledger entry.</p>
             </div>
           ) : (
             <div className="list">
